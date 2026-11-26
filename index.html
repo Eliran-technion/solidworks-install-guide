@@ -307,11 +307,33 @@ a{color:inherit}
 .vsel.open .dd{opacity:1;transform:none}
 .vsel .dd div{padding:6px 9px;border-radius:4px;color:#333}
 .vsel .dd div.hov{background:#fde8e5;color:var(--red)}
-.form .dl{top:52px;bottom:auto;right:14px}
+.form .dl{top:86px;bottom:auto;right:14px}
 .sn1{width:18px;height:18px;border-radius:50%;background:var(--ok);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;margin-left:10px;flex:none}
 .form[data-step="1"] .sn1{background:var(--red)}
 .form[data-step="1"] .url{border-color:var(--red);box-shadow:0 0 0 3px rgba(218,41,28,.15)}
 .sn1 + .url{margin-left:6px}
+
+/* Windows 11 style title bars */
+.win{border-radius:8px}
+.win-t{background:#f3f3f3;border-bottom:1px solid #e1e1e1;padding:0 0 0 12px;height:34px;gap:9px;font-size:12px;color:#1f1f1f}
+.win-t b{font-weight:400;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win-t .wi{width:14px;height:14px;border-radius:3px;background:var(--red);flex:none;position:relative}
+.win-t .wi::after{content:"";position:absolute;inset:3px;border:1.5px solid #fff;border-radius:1px}
+.wc{display:flex;height:100%;margin-left:auto;flex:none}
+.wc i{width:44px;height:100%;display:grid;place-items:center;background:transparent!important;border-radius:0!important;flex:none}
+.wc i svg{width:10px;height:10px;fill:none;stroke:#1f1f1f;stroke-width:1}
+.wc i.x:hover{background:#c42b1c}
+.win-t.tabs{background:#e8e8e8;border-bottom:0;padding-left:8px;align-items:flex-end;height:38px}
+.tab{white-space:nowrap;overflow:hidden;display:flex;align-items:center;gap:8px;background:#fff;border-radius:8px 8px 0 0;padding:0 12px;height:30px;font-size:12px;color:#1f1f1f;min-width:0;max-width:240px}
+.tab .fav{width:14px;height:14px;border-radius:3px;background:var(--red);flex:none}
+.tab .tx{margin-left:10px;color:#666;font-size:10px}
+.plus{align-self:center;color:#555;font-size:16px;padding:0 8px;margin-top:4px}
+.win-t.tabs .wc{align-self:stretch}
+.addr{display:flex;align-items:center;gap:8px;background:#fff;border-bottom:1px solid #e1e1e1;padding:6px 10px;direction:ltr}
+.addr .nv{display:flex;gap:10px;flex:none}
+.addr .nv svg{width:14px;height:14px;fill:none;stroke:#5f6368;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.addr .url{margin-left:4px;background:#f1f3f4;border-color:transparent}
+.sn1{margin-left:4px!important}
 /* serial stats */
 .stats{display:flex;justify-content:center;gap:clamp(18px,4vw,44px);margin-top:26px;opacity:0;transform:translateY(10px);transition:.6s var(--ease)}
 .stats.show{opacity:1;transform:none}
@@ -380,8 +402,9 @@ a{color:inherit}
   .mnav .ht{flex:1;text-align:left;font-size:12.5px;color:var(--wt);font-weight:600;pointer-events:none}
   .rules{grid-template-columns:1fr;justify-items:center}
   .rc{padding:10px 12px}.rlist{gap:8px}
-  .sec{padding:8px 10px 8px 30px;margin:0 -10px 4px -30px}.sec .sn{left:6px;top:9px}
+  .sec{padding:8px 8px 8px 26px;margin:0 -6px 4px -14px}.sec .sn{left:4px;top:9px}
   .form .win-b{min-height:0}
+  .wc i{width:32px}.tab{max-width:170px;padding:0 9px}.plus{display:none}.addr .nv svg:nth-child(2){display:none}
   .stats{margin-top:16px}
   .rlist{width:100%}
   .links{grid-template-columns:1fr}
@@ -432,7 +455,7 @@ a{color:inherit}
     <div class="grab"></div>
     <h3>נתקעתם?</h3>
     <details><summary>יש לי מחשב <span class="en">Mac</span></summary><div>סולידוורקס לא רצה ישירות על <span class="en">Mac</span>. דברו עם המנטור כדי למצוא פתרון, למשל עבודה על אחד ממחשבי הקבוצה.</div></details>
-    <details><summary>המספר הסידורי לא מתקבל</summary><div>בדקו שהעתקתם את כל 24 התווים בלי רווחים מיותרים, ושהמספר מתחיל ב־<span class="en">9020</span>. בשקופית 2 יש בודק שעוזר לוודא את זה. אם הבעיה נמשכת, פנו למנטור.</div></details>
+    <details><summary>המספר הסידורי לא מתקבל</summary><div>בדקו שהעתקתם את כל 24 התווים בלי רווחים מיותרים, ושהמספר מתחיל ב־<span class="en">9020</span>. אם הבעיה נמשכת, פנו למנטור.</div></details>
     <details><summary>כתוב שנגמרו ההפעלות</summary><div>פנו מיד למנטור. ייתכן שצריך לבטל הפעלה במחשב ישן שכבר לא בשימוש.</div></details>
     <details><summary>ההורדה נתקעת או נכשלת</summary><div>נסו רשת אחרת, השביתו זמנית <span class="en">VPN</span> אם יש, והפעילו שוב את הקובץ <span class="en">SolidWorksSetup.exe</span>. ההורדה ממשיכה מהמקום שבו נעצרה.</div></details>
     <details><summary>איפה המדריך הרשמי?</summary><div><a href="https://files.solidworks.com/education/EDU_SW_SEK_Installation_Guide_ENG_v2.pdf" target="_blank" rel="noopener">מדריך ההתקנה הרשמי (<span class="en">PDF</span>, באנגלית)</a>, ו<a href="https://www.solidworks.com/support/student" target="_blank" rel="noopener">התמיכה הרשמית לסטודנטים</a>.</div></details>
@@ -456,11 +479,12 @@ const IC = {
   undo:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>',
   file:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg>'
 };
-const W = (title, body, cls='') => `<div class="win ${cls}"><div class="win-t"><i></i><i></i><i></i><b>${title}</b></div><div class="win-b">${body}</div></div>`;
+const WC = `<span class="wc"><i><svg viewBox="0 0 10 10"><path d="M1 5h8"/></svg></i><i><svg viewBox="0 0 10 10"><rect x="1.5" y="1.5" width="7" height="7"/></svg></i><i class="x"><svg viewBox="0 0 10 10"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"/></svg></i></span>`;
+const W = (title, body, cls='') => `<div class="win ${cls}"><div class="win-t"><span class="wi"></span><b>${title}</b>${WC}</div><div class="win-b">${body}</div></div>`;
 const O = (t, pick) => `<div class="opt" ${pick?'data-pick':''}><span class="rd"></span>${t}</div>`;
 
 /* ================================ SLIDES ================================ */
-const FORM = step => `<div class="win form" data-step="${step}"><div class="win-t"><i></i><i></i><i></i><span class="sn1">1</span><div class="url"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span class="ut"></span><span class="c"></span></div></div>
+const FORM = step => `<div class="win form" data-step="${step}"><div class="win-t tabs"><span class="tab"><span class="fav"></span>Download SOLIDWORKS<span class="tx">✕</span></span><span class="plus">+</span>${WC}</div><div class="addr"><span class="nv"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg><svg viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.5-3.5M13 2.5V5h-2.5"/></svg></span><span class="sn1">1</span><div class="url"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span class="ut"></span><span class="c"></span></div></div>
   <div class="win-b"><div class="pg">
     <div class="sec" data-s="2"><span class="sn">2</span><div class="two"><div><div class="lbl">Name</div><div class="fld" data-t="Noa Levi"></div></div><div><div class="lbl">Email</div><div class="fld" data-t="noa@example.com"></div></div></div></div>
     <div class="sec" data-s="3"><span class="sn">3</span><div class="grp">I am a…</div><div class="seg"><span class="sg">Student</span><span class="sg" data-pick>Student Team</span><span class="sg">Educator</span></div></div>
@@ -471,8 +495,8 @@ const FORM = step => `<div class="win form" data-step="${step}"><div class="win-
   </div></div>`;
 
 const SLIDES = [
-{k:'התחלה', glow:['62%','45%'], h:`הקבוצה <em>אושרה</em> לתוכנית החסות`,
- p:'קיבלנו אישור לתוכנית החסות של סולידוורקס לקבוצות סטודנטים. כאן מופיעים השלבים מהמייל של סולידוורקס, אחד אחרי השני.',
+{k:'מדריך התקנה', glow:['62%','45%'], h:`מדריך התקנה <em>${E('SOLIDWORKS')}</em>`,
+ p:'חמישה שלבים להורדה, ואחריהם התקנה והפעלה.',
  a:`<div class="acts"><button class="cta" data-go="next">בואו נתחיל ${IC.arrowL}</button></div><div class="tap"><i></i>או הקישו בכל מקום על המסך</div>`,
  fx:'part', s:`<svg class="part" viewBox="0 0 400 300" aria-hidden="true">
    <circle cx="200" cy="150" r="138" fill="none" stroke="rgba(255,255,255,.3)" stroke-dasharray="3 7"/>
@@ -484,33 +508,9 @@ const SLIDES = [
    <g class="triad"><path class="tx" stroke="#fff" stroke-width="2.4"/><path class="ty" stroke="#17181b" stroke-width="2.4"/><path class="tz" stroke="#ffc2bb" stroke-width="2.4"/></g>
  </svg>`},
 
-{k:'המספר הסידורי', glow:['50%','35%'], h:'המספר הסידורי מתחיל ב־<em class="en">9020</em>',
- p:'במייל האישור קיבלנו מספר סידורי אחד לכל הקבוצה. את המספר המלא מקבלים באופן אישי מהמנטור.',
- a:`<div class="chip">${IC.warn}<span>לא מפרסמים ולא מעבירים הלאה</span></div>`,
- fx:'serial', s:`<div class="serialbox">
-   <div class="slots"><span class="slot k"></span><span class="slot m">····</span><span class="slot m">····</span><span class="slot m">····</span><span class="slot m">····</span><span class="slot m">····</span></div>
-   <div class="lockline">${IC.lock}<span>שאר הספרות לא מופיעות כאן בכוונה</span></div>
-   <div class="stats"><div><b>25</b>הפעלות</div><div><b class="en">31.7.2028</b>בתוקף עד</div></div>
-   <details class="checker"><summary>קיבלתם את המספר? בדקו שהעתקתם נכון</summary>
-     <input id="sn" autocomplete="off" spellcheck="false" placeholder="9020 XXXX XXXX XXXX XXXX XXXX" maxlength="40">
-     <div class="res" id="snRes" aria-live="polite"></div>
-     <div class="tiny">הבדיקה נעשית רק בדפדפן שלכם. המספר לא נשמר ולא נשלח לשום מקום.</div>
-   </details>
- </div>`},
-
-{k:'לפני הכול', glow:['70%','65%'], h:'מסירים את <em>כל הגרסאות</em> הקודמות',
- p:'לפני שמתחילים, מסירים מהמחשב כל גרסה קודמת של סולידוורקס. אם לא הייתה אף גרסה, ממשיכים הלאה.',
- a:`<div class="chip okc">${IC.ok}<span class="en">Settings › Apps › Installed apps</span></div>`,
- fx:'uninstall', s:W('Settings — Installed apps',`
-   <div class="app" data-sw><span class="ai" style="background:#c0392b">SW</span><span class="an">SOLIDWORKS 2024<small>Dassault Systèmes</small></span><span class="dots">···</span><div class="menu"><div>Modify</div><div class="u">Uninstall</div></div></div>
-   <div class="app"><span class="ai" style="background:#2d7dd2">VS</span><span class="an">Visual Studio Code<small>Microsoft</small></span><span class="dots">···</span></div>
-   <div class="app" data-sw><span class="ai" style="background:#c0392b">eD</span><span class="an">eDrawings 2024<small>Dassault Systèmes</small></span><span class="dots">···</span><div class="menu"><div>Modify</div><div class="u">Uninstall</div></div></div>
-   <div class="app"><span class="ai" style="background:#00979d">AR</span><span class="an">Arduino IDE<small>Arduino</small></span><span class="dots">···</span></div>
- `)},
-
 {k:'שלב 1 מתוך 5', glow:['35%','40%'], h:'נכנסים <em>לדף ההורדה</em>',
  p:`פותחים את ${E('solidworks.com/SEK')} במחשב שעליו מתקינים.`,
- a:`<div class="acts"><a class="cta" href="https://www.solidworks.com/SEK" target="_blank" rel="noopener">${E('solidworks.com/SEK')} ${IC.ext}</a></div>`,
+ a:`<div class="acts"><a class="cta" href="https://www.solidworks.com/SEK" target="_blank" rel="noopener">${E('solidworks.com/SEK')} ${IC.ext}</a></div><div class="chip">${IC.warn}<span>לפני כן מסירים מהמחשב גרסאות קודמות של סולידוורקס</span></div>`,
  fx:'form', s:FORM(1)},
 
 {k:'שלב 2 מתוך 5', glow:['60%','40%'], h:'מזינים <em>שם ומייל</em>',
@@ -522,7 +522,7 @@ const SLIDES = [
  a:'', fx:'form', s:FORM(3)},
 
 {k:'שלב 4 מתוך 5', glow:['65%','55%'], h:`בוחרים <em>${E('Yes')}</em>, יש לי מספר סידורי`,
- p:`בוחרים באפשרות ${E('Yes – I have a serial number')}.`,
+ p:'מסמנים שיש לכם מספר סידורי.',
  a:'', fx:'form', s:FORM(4)},
 
 {k:'שלב 5 מתוך 5', glow:['30%','45%'], h:`בוחרים <em>${E('SOLIDWORKS 2026')}</em>`,
@@ -530,8 +530,8 @@ const SLIDES = [
  a:`<div class="chip okc">${IC.ok}<span>יורד קובץ בשם ${M('SolidWorksSetup.exe')}</span></div>`,
  fx:'form', s:FORM(5)},
 
-{k:'אחרי ההורדה', glow:['60%','55%'], h:'מתקינים עם <em>המספר הסידורי</em>',
- p:'פותחים את הקובץ שירד. כשתוכנת ההתקנה מבקשת מספר סידורי, מקלידים את המספר של הקבוצה וממשיכים עד סוף ההתקנה.',
+{k:'אחרי ההורדה', glow:['60%','55%'], h:'מתקינים <em>עם המספר</em>',
+ p:'פותחים את הקובץ שירד, מקלידים את המספר הסידורי שקיבלתם וממשיכים עד סוף ההתקנה.',
  a:'', fx:'serialField', s:W('SOLIDWORKS Installation Manager — Serial Number',`
    <div class="grp">3D Design</div>
    <div class="sb"><span class="k"></span><span class="m">XXXX</span><span class="m">XXXX</span><span class="m">XXXX</span><span class="m">XXXX</span><span class="m">XXXX</span></div>
@@ -551,19 +551,8 @@ const SLIDES = [
    <div class="act-b"><div class="big"><span class="spin"></span><svg viewBox="0 0 74 74" fill="none" stroke="#34c27a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="37" cy="37" r="34"/><path d="m22 38 10 10 20-22"/></svg></div><div class="msg">Activating…</div></div>
  </div>`)},
 
-{k:'חשוב לדעת', glow:['50%','60%'], h:'חשוב <em>לדעת</em>',
- p:'אלה הכללים שמופיעים במייל של סולידוורקס.',
- a:'', fx:'rules', s:`<div class="rules">
-   <div><div class="dots25">${'<i></i>'.repeat(25)}</div><div class="dcount"><b class="dc">0</b>הפעלות לכל הקבוצה</div></div>
-   <div class="rlist">
-     <div class="rc"><span class="ri">${IC.lock}</span><div><b>רק לחברי הקבוצה שאושרו</b><span>המספר לא עובר לאף אחד מחוץ לקבוצה</span></div></div>
-     <div class="rc"><span class="ri">${IC.one}</span><div><b>רק במחשבים אישיים</b><span>מתקינים על המחשב הפרטי שלכם</span></div></div>
-     <div class="rc"><span class="ri">${IC.warn}</span><div><b>בלי הפעלה: 30 יום בלבד</b><span>התוכנה תעבוד כגרסת ניסיון</span></div></div>
-     <div class="rc"><span class="ri">${IC.wifi}</span><div><b>שירותי הענן בנפרד</b><span>${E('3DEXPERIENCE')} לא כלול במספר הזה</span></div></div>
-   </div></div>`},
-
 {k:'סיום', glow:['50%','45%'], h:'<em>סיימתם.</em> ברוכים הבאים לצוות',
- p:'מהמייל: בתוכנית החסות יש גם הסמכות, הדרכות ותמיכה.',
+ p:'התוכנה מותקנת ומופעלת.',
  a:`<div class="acts"><button class="cta ghostb" data-go="0">מההתחלה</button><button class="cta ghostb" data-faq>נתקעתם? שאלות נפוצות</button></div>`,
  fx:null, s:`<div class="fin">
    <svg class="bigchk" viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="52"/><path d="m36 62 16 16 32-36"/></svg>
@@ -682,7 +671,7 @@ $('faqB').onclick=openFaq; $('scrim').onclick=closeFaq;
 
 // serial checker
 (function(){
-  const inp=$('sn'), out=$('snRes');
+  const inp=$('sn'), out=$('snRes'); if(!inp) return;
   inp.addEventListener('input',()=>{
     const v = inp.value.toUpperCase().replace(/[\s-]/g,'');
     if(!v){ out.className='res'; out.textContent=''; return; }
