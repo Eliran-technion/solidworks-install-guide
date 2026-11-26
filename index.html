@@ -258,7 +258,7 @@ a{color:inherit}
 .dots25 i{width:clamp(18px,2.6vw,30px);height:clamp(18px,2.6vw,30px);border-radius:4px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.35);transition:background .25s,transform .3s var(--ease),border-color .25s}
 .dots25 i.on{background:#fff;border-color:#fff;transform:scale(1.06)}
 .dots25 i.me{background:var(--ink);border-color:var(--ink);box-shadow:0 0 0 4px rgba(255,255,255,.5)}
-.dcount{text-align:center;font-size:14px;color:var(--wt);font-weight:600;margin-top:12px}
+.dcount{text-align:center;font-size:14px;color:var(--wt);font-weight:600;margin-top:14px}
 .dcount b{font-family:'Barlow',sans-serif;font-size:44px;font-weight:900;font-style:italic;color:#fff;display:block;line-height:1}
 .rlist{display:flex;flex-direction:column;gap:12px}
 .rc{display:flex;gap:14px;align-items:flex-start;background:#fff;color:#222;border-radius:8px;padding:14px 16px;opacity:0;transform:translateX(-30px) rotate(-1deg);transition:.6s var(--ease);box-shadow:0 20px 40px -22px rgba(0,0,0,.5)}
@@ -283,6 +283,40 @@ a{color:inherit}
 .lk span{font-size:13px;color:#5d636c}
 .slide.on .lk{animation:capIn .7s var(--ease) both}
 .slide.on .lk:nth-child(1){animation-delay:1.7s}.slide.on .lk:nth-child(2){animation-delay:1.8s}.slide.on .lk:nth-child(3){animation-delay:1.9s}.slide.on .lk:nth-child(4){animation-delay:2s}
+
+
+/* download form (steps 1–5) */
+.form{position:relative}
+.form .win-b{min-height:300px}
+.sec{position:relative;border:2px solid transparent;border-radius:10px;padding:10px 12px 10px 34px;margin:0 -12px 6px -34px;transition:opacity .4s,border-color .35s,background .35s}
+.sec .sn{position:absolute;left:8px;top:11px;width:18px;height:18px;border-radius:50%;background:#d5d9de;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;transition:background .3s}
+.sec.fut{opacity:.32}
+.sec.cur{border-color:var(--red);background:#fff6f4}
+.sec.cur .sn{background:var(--red)}
+.sec.done .sn{background:var(--ok)}
+.sec .grp{margin:0 0 7px}
+.sec .fld{margin-bottom:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.sg{border:1px solid #cfd4da;background:#fff;border-radius:18px;padding:6px 13px;font-size:13px;color:#444;transition:background .25s,color .25s,border-color .25s,transform .12s}
+.sg.sel{background:var(--red);border-color:var(--red);color:#fff;font-weight:500}
+.selrow{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.vsel{position:relative;flex:1;min-width:180px;background:#fff;border:1px solid #c5cad1;border-radius:6px;padding:7px 11px;display:flex;justify-content:space-between;font-size:13.5px;color:#888;transition:border-color .2s}
+.vsel.set{color:#111;font-weight:500}
+.vsel.open{border-color:var(--blue)}
+.vsel .dd{position:absolute;left:-1px;right:-1px;top:calc(100% + 4px);background:#fff;border:1px solid #c5cad1;border-radius:6px;box-shadow:0 14px 30px -12px rgba(0,0,0,.35);padding:4px;opacity:0;transform:translateY(-6px);pointer-events:none;transition:.2s var(--ease);z-index:6}
+.vsel.open .dd{opacity:1;transform:none}
+.vsel .dd div{padding:6px 9px;border-radius:4px;color:#333}
+.vsel .dd div.hov{background:#fde8e5;color:var(--red)}
+.form .dl{top:52px;bottom:auto;right:14px}
+.sn1{width:18px;height:18px;border-radius:50%;background:var(--ok);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;margin-left:10px;flex:none}
+.form[data-step="1"] .sn1{background:var(--red)}
+.form[data-step="1"] .url{border-color:var(--red);box-shadow:0 0 0 3px rgba(218,41,28,.15)}
+.sn1 + .url{margin-left:6px}
+/* serial stats */
+.stats{display:flex;justify-content:center;gap:clamp(18px,4vw,44px);margin-top:26px;opacity:0;transform:translateY(10px);transition:.6s var(--ease)}
+.stats.show{opacity:1;transform:none}
+.stats div{display:flex;flex-direction:column-reverse;align-items:center;font-size:13.5px;color:var(--wt);font-weight:600}
+.stats b{font-family:'Barlow',sans-serif;font-style:italic;font-weight:900;font-size:clamp(30px,3.6vw,44px);color:#fff;line-height:1.05}
 
 /* ================= navigation ================= */
 .nav{position:fixed;top:50%;z-index:15;width:54px;height:54px;margin-top:-27px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:transparent;display:grid;place-items:center;transition:background .2s,color .2s,opacity .3s,transform .2s}
@@ -345,6 +379,10 @@ a{color:inherit}
   .mnav .ct{font-family:'Barlow',sans-serif;font-weight:800;font-style:italic;font-size:16px;color:#fff}
   .mnav .ht{flex:1;text-align:left;font-size:12.5px;color:var(--wt);font-weight:600;pointer-events:none}
   .rules{grid-template-columns:1fr;justify-items:center}
+  .rc{padding:10px 12px}.rlist{gap:8px}
+  .sec{padding:8px 10px 8px 30px;margin:0 -10px 4px -30px}.sec .sn{left:6px;top:9px}
+  .form .win-b{min-height:0}
+  .stats{margin-top:16px}
   .rlist{width:100%}
   .links{grid-template-columns:1fr}
   .lk{padding:11px 14px}
@@ -394,8 +432,7 @@ a{color:inherit}
     <div class="grab"></div>
     <h3>נתקעתם?</h3>
     <details><summary>יש לי מחשב <span class="en">Mac</span></summary><div>סולידוורקס לא רצה ישירות על <span class="en">Mac</span>. דברו עם המנטור כדי למצוא פתרון, למשל עבודה על אחד ממחשבי הקבוצה.</div></details>
-    <details><summary>המחשב לא עומד בדרישות</summary><div>קראו בהודעה מה בדיוק חסר, ובדקו מול <a href="https://www.solidworks.com/support/system-requirements" target="_blank" rel="noopener">דרישות המערכת</a>. לרוב מדובר בעדכון <span class="en">Windows</span> שחסר או במקום פנוי בכונן.</div></details>
-    <details><summary>המספר הסידורי לא מתקבל</summary><div>בדקו שהעתקתם את כל 24 התווים בלי רווחים מיותרים, ושהמספר מתחיל ב־<span class="en">9020</span>. בשקופית 3 יש בודק שעוזר לוודא את זה. אם הבעיה נמשכת, פנו למנטור.</div></details>
+    <details><summary>המספר הסידורי לא מתקבל</summary><div>בדקו שהעתקתם את כל 24 התווים בלי רווחים מיותרים, ושהמספר מתחיל ב־<span class="en">9020</span>. בשקופית 2 יש בודק שעוזר לוודא את זה. אם הבעיה נמשכת, פנו למנטור.</div></details>
     <details><summary>כתוב שנגמרו ההפעלות</summary><div>פנו מיד למנטור. ייתכן שצריך לבטל הפעלה במחשב ישן שכבר לא בשימוש.</div></details>
     <details><summary>ההורדה נתקעת או נכשלת</summary><div>נסו רשת אחרת, השביתו זמנית <span class="en">VPN</span> אם יש, והפעילו שוב את הקובץ <span class="en">SolidWorksSetup.exe</span>. ההורדה ממשיכה מהמקום שבו נעצרה.</div></details>
     <details><summary>איפה המדריך הרשמי?</summary><div><a href="https://files.solidworks.com/education/EDU_SW_SEK_Installation_Guide_ENG_v2.pdf" target="_blank" rel="noopener">מדריך ההתקנה הרשמי (<span class="en">PDF</span>, באנגלית)</a>, ו<a href="https://www.solidworks.com/support/student" target="_blank" rel="noopener">התמיכה הרשמית לסטודנטים</a>.</div></details>
@@ -423,9 +460,19 @@ const W = (title, body, cls='') => `<div class="win ${cls}"><div class="win-t"><
 const O = (t, pick) => `<div class="opt" ${pick?'data-pick':''}><span class="rd"></span>${t}</div>`;
 
 /* ================================ SLIDES ================================ */
+const FORM = step => `<div class="win form" data-step="${step}"><div class="win-t"><i></i><i></i><i></i><span class="sn1">1</span><div class="url"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span class="ut"></span><span class="c"></span></div></div>
+  <div class="win-b"><div class="pg">
+    <div class="sec" data-s="2"><span class="sn">2</span><div class="two"><div><div class="lbl">Name</div><div class="fld" data-t="Noa Levi"></div></div><div><div class="lbl">Email</div><div class="fld" data-t="noa@example.com"></div></div></div></div>
+    <div class="sec" data-s="3"><span class="sn">3</span><div class="grp">I am a…</div><div class="seg"><span class="sg">Student</span><span class="sg" data-pick>Student Team</span><span class="sg">Educator</span></div></div>
+    <div class="sec" data-s="4"><span class="sn">4</span><div class="grp">Do you have a serial number?</div><div class="seg"><span class="sg" data-pick>Yes – I have a serial number</span><span class="sg">No</span></div></div>
+    <div class="sec" data-s="5"><span class="sn">5</span><div class="grp">Version</div><div class="selrow"><div class="vsel"><span class="sv">Select version</span><span class="car">▾</span><div class="dd"><div>SOLIDWORKS 2025</div><div data-pick>SOLIDWORKS 2026</div></div></div><span class="wbtn go" data-btn>Download Now</span></div></div>
+  </div>
+  <div class="dl"><span class="fi">${IC.file}</span><div style="flex:1"><div class="fn">SolidWorksSetup.exe</div><div class="pb"><i></i></div></div></div>
+  </div></div>`;
+
 const SLIDES = [
-{k:'התחלה', glow:['62%','45%'], h:`מתקינים <em>${E('SOLIDWORKS')}</em> בכמה צעדים`,
- p:'הקבוצה שלנו אושרה לתוכנית החסות של סולידוורקס. כאן תראו בדיוק מה לעשות, צעד אחרי צעד.',
+{k:'התחלה', glow:['62%','45%'], h:`הקבוצה <em>אושרה</em> לתוכנית החסות`,
+ p:'קיבלנו אישור לתוכנית החסות של סולידוורקס לקבוצות סטודנטים. כאן מופיעים השלבים מהמייל של סולידוורקס, אחד אחרי השני.',
  a:`<div class="acts"><button class="cta" data-go="next">בואו נתחיל ${IC.arrowL}</button></div><div class="tap"><i></i>או הקישו בכל מקום על המסך</div>`,
  fx:'part', s:`<svg class="part" viewBox="0 0 400 300" aria-hidden="true">
    <circle cx="200" cy="150" r="138" fill="none" stroke="rgba(255,255,255,.3)" stroke-dasharray="3 7"/>
@@ -437,22 +484,13 @@ const SLIDES = [
    <g class="triad"><path class="tx" stroke="#fff" stroke-width="2.4"/><path class="ty" stroke="#17181b" stroke-width="2.4"/><path class="tz" stroke="#ffc2bb" stroke-width="2.4"/></g>
  </svg>`},
 
-{k:'הכנה', glow:['30%','60%'], h:'מחשב אישי עם <em>Windows</em>',
- p:'התוכנה רצה רק על מחשב Windows, ולא על Mac, כרומבוק או טאבלט. ההתקנה כבדה, אז כדאי לפנות מקום מראש.',
- a:`<div class="acts"><a class="cta ghostb" href="https://www.solidworks.com/support/system-requirements" target="_blank" rel="noopener">דרישות מערכת ${IC.ext}</a></div>`,
- fx:'check', s:`<div class="laptop"><div class="screen">
-   <div class="row"><span class="ri">${IC.win}</span><span class="rt">${E('Windows')} בגרסת ${E('64-bit')}<small>מחשב אישי שלכם</small></span><span class="st"></span></div>
-   <div class="row"><span class="ri">${IC.disk}</span><span class="rt">מקום פנוי בכונן<small>עשרות גיגה־בייט</small></span><span class="st"></span></div>
-   <div class="row"><span class="ri">${IC.wifi}</span><span class="rt">אינטרנט יציב<small>ההורדה גדולה</small></span><span class="st"></span></div>
-   <div class="row"><span class="ri">${IC.shield}</span><span class="rt">הרשאת מנהל<small>${E('Administrator')}</small></span><span class="st"></span></div>
- </div><div class="base"></div></div>`},
-
-{k:'הכנה', glow:['50%','35%'], h:'המספר הסידורי מתחיל ב־<em class="en">9020</em>',
- p:'זה המפתח של הקבוצה: 24 תווים. את המספר המלא מקבלים באופן אישי מהמנטור או מהקפטנים.',
- a:`<div class="chip">${IC.warn}<span>לא מפרסמים ולא מעבירים הלאה. מספר ההפעלות מוגבל.</span></div>`,
+{k:'המספר הסידורי', glow:['50%','35%'], h:'המספר הסידורי מתחיל ב־<em class="en">9020</em>',
+ p:'במייל האישור קיבלנו מספר סידורי אחד לכל הקבוצה. את המספר המלא מקבלים באופן אישי מהמנטור.',
+ a:`<div class="chip">${IC.warn}<span>לא מפרסמים ולא מעבירים הלאה</span></div>`,
  fx:'serial', s:`<div class="serialbox">
    <div class="slots"><span class="slot k"></span><span class="slot m">····</span><span class="slot m">····</span><span class="slot m">····</span><span class="slot m">····</span><span class="slot m">····</span></div>
    <div class="lockline">${IC.lock}<span>שאר הספרות לא מופיעות כאן בכוונה</span></div>
+   <div class="stats"><div><b>25</b>הפעלות</div><div><b class="en">31.7.2028</b>בתוקף עד</div></div>
    <details class="checker"><summary>קיבלתם את המספר? בדקו שהעתקתם נכון</summary>
      <input id="sn" autocomplete="off" spellcheck="false" placeholder="9020 XXXX XXXX XXXX XXXX XXXX" maxlength="40">
      <div class="res" id="snRes" aria-live="polite"></div>
@@ -460,8 +498,8 @@ const SLIDES = [
    </details>
  </div>`},
 
-{k:'הכנה', glow:['70%','65%'], h:'מסירים גרסאות <em>ישנות</em>',
- p:'אם הייתה במחשב גרסה כלשהי של סולידוורקס, מסירים אותה דרך ההגדרות. אם לא הייתה, מדלגים לשקופית הבאה.',
+{k:'לפני הכול', glow:['70%','65%'], h:'מסירים את <em>כל הגרסאות</em> הקודמות',
+ p:'לפני שמתחילים, מסירים מהמחשב כל גרסה קודמת של סולידוורקס. אם לא הייתה אף גרסה, ממשיכים הלאה.',
  a:`<div class="chip okc">${IC.ok}<span class="en">Settings › Apps › Installed apps</span></div>`,
  fx:'uninstall', s:W('Settings — Installed apps',`
    <div class="app" data-sw><span class="ai" style="background:#c0392b">SW</span><span class="an">SOLIDWORKS 2024<small>Dassault Systèmes</small></span><span class="dots">···</span><div class="menu"><div>Modify</div><div class="u">Uninstall</div></div></div>
@@ -470,58 +508,40 @@ const SLIDES = [
    <div class="app"><span class="ai" style="background:#00979d">AR</span><span class="an">Arduino IDE<small>Arduino</small></span><span class="dots">···</span></div>
  `)},
 
-{k:'הורדה', glow:['35%','40%'], h:'נכנסים לדף <em>ההורדה</em>',
- p:'פותחים את הדף במחשב שעליו מתקינים, ממלאים שם ומייל, ובוחרים Student Team.',
+{k:'שלב 1 מתוך 5', glow:['35%','40%'], h:'נכנסים <em>לדף ההורדה</em>',
+ p:`פותחים את ${E('solidworks.com/SEK')} במחשב שעליו מתקינים.`,
  a:`<div class="acts"><a class="cta" href="https://www.solidworks.com/SEK" target="_blank" rel="noopener">${E('solidworks.com/SEK')} ${IC.ext}</a></div>`,
- fx:'browser', s:`<div class="win"><div class="win-t"><i></i><i></i><i></i><div class="url"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span class="ut"></span><span class="c"></span></div></div>
-   <div class="win-b"><div class="pg">
-     <div class="pg-h"></div>
-     <div class="two"><div><div class="lbl">First name</div><div class="fld" data-t="Noa"></div></div><div><div class="lbl">Last name</div><div class="fld" data-t="Levi"></div></div></div>
-     <div class="lbl">Email</div><div class="fld" data-t="noa@example.com"></div>
-     <div class="grp">I am a…</div>
-     ${O('Student')}${O('Student Team',true)}${O('Educator')}
-   </div></div></div>`},
+ fx:'form', s:FORM(1)},
 
-{k:'הורדה', glow:['65%','35%'], h:'בוחרים גרסה <em>ומורידים</em>',
- p:'עונים "Yes" לשאלה על המספר הסידורי, בוחרים SOLIDWORKS 2026, מאשרים את התנאים ומורידים.',
+{k:'שלב 2 מתוך 5', glow:['60%','40%'], h:'מזינים <em>שם ומייל</em>',
+ p:'כותבים את השם המלא ואת כתובת המייל שלכם.',
+ a:'', fx:'form', s:FORM(2)},
+
+{k:'שלב 3 מתוך 5', glow:['40%','60%'], h:`בוחרים <em>${E('Student Team')}</em>`,
+ p:'מסמנים שאתם חלק מקבוצת סטודנטים.',
+ a:'', fx:'form', s:FORM(3)},
+
+{k:'שלב 4 מתוך 5', glow:['65%','55%'], h:`בוחרים <em>${E('Yes')}</em>, יש לי מספר סידורי`,
+ p:`בוחרים באפשרות ${E('Yes – I have a serial number')}.`,
+ a:'', fx:'form', s:FORM(4)},
+
+{k:'שלב 5 מתוך 5', glow:['30%','45%'], h:`בוחרים <em>${E('SOLIDWORKS 2026')}</em>`,
+ p:'בוחרים בגרסה 2026 ולוחצים על כפתור ההורדה.',
  a:`<div class="chip okc">${IC.ok}<span>יורד קובץ בשם ${M('SolidWorksSetup.exe')}</span></div>`,
- fx:'download', s:W('Request Download',`
-   <div class="grp">Do you have a serial number that starts with 9020?</div>
-   ${O('Yes – I have a serial number',true)}${O('No')}
-   <div class="grp" style="margin-top:14px">Version</div>
-   ${O('SOLIDWORKS 2026',true)}${O('SOLIDWORKS 2025')}
-   <div class="wrow"><span class="wbtn go" data-btn>Request Download</span></div>
-   <div class="dl"><span class="fi">${IC.file}</span><div style="flex:1"><div class="fn">SolidWorksSetup.exe</div><div class="pb"><i></i></div></div></div>
- `)},
+ fx:'form', s:FORM(5)},
 
-{k:'התקנה', glow:['40%','60%'], h:'פותחים את <em>תוכנת ההתקנה</em>',
- p:'פותחים את הקובץ שירד ומאשרים ל־Windows לבצע שינויים. כשנפתחת תוכנת ההתקנה, בוחרים Install on this computer.',
- a:'', fx:'manager', s:W('SOLIDWORKS Installation Manager',`
-   <div class="grp">Welcome to the SOLIDWORKS Installation Manager</div>
-   ${O('Install on this computer',true)}${O('Create an administrative image')}${O('Install server components')}
-   <div class="wrow"><span class="wbtn">Cancel</span><span class="wbtn go" data-btn>Next</span></div>
- `)},
-
-{k:'התקנה', glow:['60%','55%'], h:'מקלידים את המספר <em>בשדה אחד</em>',
- p:'את המספר של הקבוצה מקלידים רק בשדה 3D Design. את כל שאר השדות משאירים ריקים, והכלים הנוספים נבחרים לבד.',
- a:'', fx:'serialField', s:W('Serial Number',`
+{k:'אחרי ההורדה', glow:['60%','55%'], h:'מתקינים עם <em>המספר הסידורי</em>',
+ p:'פותחים את הקובץ שירד. כשתוכנת ההתקנה מבקשת מספר סידורי, מקלידים את המספר של הקבוצה וממשיכים עד סוף ההתקנה.',
+ a:'', fx:'serialField', s:W('SOLIDWORKS Installation Manager — Serial Number',`
    <div class="grp">3D Design</div>
    <div class="sb"><span class="k"></span><span class="m">XXXX</span><span class="m">XXXX</span><span class="m">XXXX</span><span class="m">XXXX</span><span class="m">XXXX</span></div>
-   <div class="dim"><div class="grp" style="margin-top:16px">Visualization</div><div class="fld" style="width:62%"></div><div class="grp">Simulation</div><div class="fld" style="width:62%"></div><div class="grp">Electrical Design</div><div class="fld" style="width:62%;margin-bottom:0"></div></div>
+   <div class="dim"><div class="grp" style="margin-top:16px">Visualization</div><div class="fld" style="width:62%"></div><div class="grp">Simulation</div><div class="fld" style="width:62%;margin-bottom:0"></div></div>
    <div class="wrow"><span class="wbtn">Back</span><span class="wbtn go" data-btn>Next</span></div>
  `)},
 
-{k:'התקנה', glow:['30%','45%'], h:'מתקינים <em>ומחכים</em>',
- p:'תוכנת ההתקנה בודקת את המחשב. אחר כך מאשרים את התנאים, לוחצים Install Now ומחכים לסיום. זה יכול לקחת זמן.',
- a:`<div class="chip">${IC.warn}<span>לא סוגרים את החלון ולא מכבים את המחשב באמצע</span></div>`,
- fx:'install', s:W('SOLIDWORKS Installation Manager',`<div class="inst">
-   <div class="irow"><span class="spin"></span><span class="ist">Checking system requirements…</span><span class="ipc">0%</span></div>
-   <div class="pbar"><i></i></div><ul class="ilog"></ul>
-   <div class="wrow"><span class="wbtn ifin">Finish</span></div></div>`)},
-
-{k:'הפעלה', glow:['55%','40%'], h:'מפעילים <em>את הרישיון</em>',
- p:'בפתיחה הראשונה בוחרים הפעלה אוטומטית דרך האינטרנט, מזינים מייל ולוחצים Next.',
- a:`<div class="chip">${IC.warn}<span>בלי הפעלה התוכנה עובדת רק 30 יום</span></div>`,
+{k:'אחרי ההתקנה', glow:['55%','40%'], h:'מפעילים <em>את התוכנה</em>',
+ p:'בפתיחה הראשונה מפעילים את הרישיון דרך האינטרנט.',
+ a:`<div class="chip">${IC.warn}<span>בלי הפעלה התוכנה עובדת כגרסת ניסיון ל־30 יום</span></div>`,
  fx:'activate', s:W('SOLIDWORKS Product Activation',`<div class="act">
    <div class="act-a">
      ${O('Activate now: Automatically over the internet',true)}${O('Manually via e-mail')}
@@ -531,33 +551,27 @@ const SLIDES = [
    <div class="act-b"><div class="big"><span class="spin"></span><svg viewBox="0 0 74 74" fill="none" stroke="#34c27a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="37" cy="37" r="34"/><path d="m22 38 10 10 20-22"/></svg></div><div class="msg">Activating…</div></div>
  </div>`)},
 
-{k:'בדיקה', glow:['45%','55%'], h:'בודקים <em>שזה עובד</em>',
- p:'פותחים חלק חדש (File › New › Part), משרטטים מלבן ומקצינים אותו. אם נוצרה קובייה, ההתקנה הצליחה.',
- a:'', fx:'extrude', s:`<div class="gfx">
-   <div class="gfx-tb"><span class="ph">Sketch1</span><span>D1 = <b class="dv">0.00</b> mm</span></div>
-   <svg viewBox="0 0 400 250"><path class="xf" fill="rgba(218,41,28,.09)"/><path class="xb" fill="none" stroke="#5b616b" stroke-width="1.5"/><path class="xs" pathLength="1" fill="none" stroke="#2f7be0" stroke-width="2" stroke-dasharray="1" stroke-dashoffset="1"/><path class="xt" fill="none" stroke="#da291c" stroke-width="2"/><path class="xa" fill="none" stroke="#e3a21a" stroke-width="2"/>
-   <g><path d="M30 222h24" stroke="#da291c" stroke-width="2"/><path d="M30 222v-24" stroke="#4caf50" stroke-width="2"/><path d="M30 222l-13 11" stroke="#4a90e2" stroke-width="2"/></g></svg>
-   <div class="gfx-st st">Corner Rectangle</div></div>`},
-
-{k:'כללים', glow:['50%','60%'], h:'שומרים על <em>הרישיון</em> של כולם',
- p:'לכל הקבוצה יש 25 הפעלות בלבד. כל התקנה מיותרת לוקחת הפעלה מחבר צוות אחר.',
+{k:'חשוב לדעת', glow:['50%','60%'], h:'חשוב <em>לדעת</em>',
+ p:'אלה הכללים שמופיעים במייל של סולידוורקס.',
  a:'', fx:'rules', s:`<div class="rules">
-   <div><div class="dots25">${'<i></i>'.repeat(25)}</div><div class="dcount" style="margin-top:12px"><b class="dc">0</b>הפעלות לכל הקבוצה</div></div>
+   <div><div class="dots25">${'<i></i>'.repeat(25)}</div><div class="dcount"><b class="dc">0</b>הפעלות לכל הקבוצה</div></div>
    <div class="rlist">
-     <div class="rc"><span class="ri">${IC.one}</span><div><b>מחשב אחד לכל אחד</b><span>מתקינים רק על המחשב האישי שעובדים עליו</span></div></div>
-     <div class="rc"><span class="ri">${IC.undo}</span><div><b>מחליפים מחשב? קודם מבטלים</b><span>לפני פירמוט או החלפה:</span><br><span class="path">Help › Licenses › Deactivate</span></div></div>
-     <div class="rc"><span class="ri">${IC.lock}</span><div><b>המספר נשאר בקבוצה</b><span>לא מעבירים לחברים, לאחים או לאף אחד אחר</span></div></div>
+     <div class="rc"><span class="ri">${IC.lock}</span><div><b>רק לחברי הקבוצה שאושרו</b><span>המספר לא עובר לאף אחד מחוץ לקבוצה</span></div></div>
+     <div class="rc"><span class="ri">${IC.one}</span><div><b>רק במחשבים אישיים</b><span>מתקינים על המחשב הפרטי שלכם</span></div></div>
+     <div class="rc"><span class="ri">${IC.warn}</span><div><b>בלי הפעלה: 30 יום בלבד</b><span>התוכנה תעבוד כגרסת ניסיון</span></div></div>
+     <div class="rc"><span class="ri">${IC.wifi}</span><div><b>שירותי הענן בנפרד</b><span>${E('3DEXPERIENCE')} לא כלול במספר הזה</span></div></div>
    </div></div>`},
 
 {k:'סיום', glow:['50%','45%'], h:'<em>סיימתם.</em> ברוכים הבאים לצוות',
- p:'סולידוורקס מותקנת ומופעלת. בתוכנית החסות יש גם הסמכות והדרכות בחינם.',
+ p:'מהמייל: בתוכנית החסות יש גם הסמכות, הדרכות ותמיכה.',
  a:`<div class="acts"><button class="cta ghostb" data-go="0">מההתחלה</button><button class="cta ghostb" data-faq>נתקעתם? שאלות נפוצות</button></div>`,
  fx:null, s:`<div class="fin">
-   <svg class="bigchk" viewBox="0 0 120 120" fill="none" stroke="#34c27a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="52"/><path d="m36 62 16 16 32-36"/></svg>
+   <svg class="bigchk" viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="52"/><path d="m36 62 16 16 32-36"/></svg>
    <div class="links">
-     <a class="lk" href="http://solidworks.com/sponsored-student-team-certifications" target="_blank" rel="noopener"><b>מבחני הסמכה בחינם</b><span>17 הסמכות רשמיות</span></a>
+     <a class="lk" href="https://www.solidworks.com/eduproductmatrix" target="_blank" rel="noopener"><b>מה כלול ברישיון</b><span>כל תוכנות הדסקטופ תחת מספר אחד</span></a>
+     <a class="lk" href="http://solidworks.com/sponsored-student-team-certifications" target="_blank" rel="noopener"><b>הסמכות בחינם</b><span>מבחנים ב־17 הסמכות</span></a>
      <a class="lk" href="https://my.solidworks.com/account/student-access" target="_blank" rel="noopener"><b>הדרכות ב־${E('MySolidWorks')}</b><span>מאות שעות של שיעורים</span></a>
-     <a class="lk" href="https://www.solidworks.com/eduproductmatrix" target="_blank" rel="noopener"><b>מה כלול ברישיון</b><span>טבלת המוצרים המלאה</span></a>
+     <a class="lk" href="https://files.solidworks.com/education/EDU_SW_SEK_Installation_Guide_ENG_v2.pdf" target="_blank" rel="noopener"><b>מדריך ההתקנה הרשמי</b><span>קובץ ${E('PDF')} באנגלית</span></a>
      <a class="lk" href="https://www.solidworks.com/support/student" target="_blank" rel="noopener"><b>תמיכה רשמית</b><span>עזרה בבעיות הורדה והתקנה</span></a>
    </div></div>`}
 ];
@@ -740,6 +754,33 @@ part(host,t){
   (function f(now){ if(t!==token){ removeEventListener('pointermove',mv); return; } const dt_=Math.min(50,now-last); last=now; yaw+=dt_*.00024+hover*dt_*.0016; frame(); requestAnimationFrame(f); })(last);
 },
 
+form: loop(async(host,x)=>{
+  const w=host.querySelector('.form'), step=+w.dataset.step;
+  const ut=w.querySelector('.ut'), pg=w.querySelector('.pg'), secs=[...w.querySelectorAll('.sec')];
+  const flds=[...w.querySelectorAll('.sec[data-s="2"] .fld')], s3=w.querySelector('.sec[data-s="3"] [data-pick]'), s4=w.querySelector('.sec[data-s="4"] [data-pick]');
+  const sel=w.querySelector('.vsel'), sv=w.querySelector('.sv'), pick26=w.querySelector('.dd [data-pick]'), btn=w.querySelector('[data-btn]'), dl=w.querySelector('.dl'), bar=dl.querySelector('.pb i');
+  // reset to state "before this step"
+  w.querySelectorAll('.sg').forEach(g=>g.classList.remove('sel')); flds.forEach(f=>{f.textContent='';f.classList.remove('f')});
+  sel.classList.remove('open','set'); sv.textContent='Select version'; pick26.classList.remove('hov'); btn.classList.remove('hot'); dl.classList.remove('show','done'); bar.style.width='0';
+  secs.forEach(sc=>{ const n=+sc.dataset.s; sc.classList.toggle('done',n<step); sc.classList.toggle('cur',n===step); sc.classList.toggle('fut',n>step); });
+  if(step>2) flds.forEach(f=>f.textContent=f.dataset.t);
+  if(step>3) s3.classList.add('sel');
+  if(step>4) s4.classList.add('sel');
+  if(step===1){ ut.textContent=''; pg.classList.remove('in'); w.querySelectorAll('.sec').forEach(sc=>sc.classList.add('fut')); await x.w(400); await type(ut,'solidworks.com/SEK',x,75); await x.w(500); pg.classList.add('in'); await x.w(3200); return; }
+  ut.textContent='solidworks.com/SEK'; pg.classList.add('in');
+  const cu=cursor(host,x); await x.w(350); cu.show();
+  const curSec=w.querySelector(`.sec[data-s="${step}"]`);
+  if(step===2){ for(const f of flds){ await cu.to(f,.3); await cu.click(f); f.classList.add('f'); await type(f,f.dataset.t,x,55); f.classList.remove('f'); } }
+  if(step===3){ await cu.to(s3); await cu.click(s3); s3.classList.add('sel'); }
+  if(step===4){ await cu.to(s4,.3); await cu.click(s4); s4.classList.add('sel'); }
+  if(step===5){ await cu.to(sel,.4); await cu.click(sel); sel.classList.add('open'); await x.w(500);
+    await cu.to(pick26,.4); pick26.classList.add('hov'); await cu.click(pick26); sel.classList.remove('open'); sv.textContent='SOLIDWORKS 2026'; sel.classList.add('set'); await x.w(400);
+    await cu.to(btn); btn.classList.add('hot'); await cu.click(btn); await x.w(200); cu.hide();
+    dl.classList.add('show'); await x.w(400); for(let v=0; v<=100; v+=3+Math.random()*4){ bar.style.width=Math.min(100,v)+'%'; await x.w(55); } bar.style.width='100%'; dl.classList.add('done'); }
+  curSec.classList.remove('cur'); curSec.classList.add('done');
+  await x.w(2400); cu.hide(); await x.w(500);
+}),
+
 check: loop(async(host,x)=>{
   const rows=[...host.querySelectorAll('.row')]; rows.forEach(r=>r.classList.remove('ok','run'));
   await x.w(300);
@@ -749,14 +790,14 @@ check: loop(async(host,x)=>{
 
 serial: loop(Object.assign(async(host,x)=>{
   const k=host.querySelector('.slot.k'), m=[...host.querySelectorAll('.slot.m')], ll=host.querySelector('.lockline');
-  k.textContent=''; m.forEach(s=>s.classList.add('h')); ll.classList.remove('show');
+  k.textContent=''; m.forEach(s=>s.classList.add('h')); ll.classList.remove('show'); host.querySelector('.stats').classList.remove('show');
   await x.w(300); k.classList.add('typing');
   for(const ch of '9020'){ await x.w(220); k.textContent+=ch; }
   k.classList.remove('typing');
   for(const s of m){ await x.w(140); s.classList.remove('h'); }
-  await x.w(300); ll.classList.add('show');
+  await x.w(300); ll.classList.add('show'); await x.w(400); host.querySelector('.stats').classList.add('show');
   await x.w(3600);
-},{still:h=>{ h.querySelector('.slot.k').textContent='9020'; h.querySelector('.lockline').classList.add('show'); }})),
+},{still:h=>{ h.querySelector('.slot.k').textContent='9020'; h.querySelector('.lockline').classList.add('show'); h.querySelector('.stats').classList.add('show'); }})),
 
 uninstall: loop(async(host,x)=>{
   const rows=[...host.querySelectorAll('.app[data-sw]')]; host.querySelectorAll('.app').forEach(a=>a.classList.remove('gone'));
